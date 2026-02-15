@@ -9,7 +9,7 @@ import org.hibernate.cfg.Configuration;
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 public class Main {
     public static void main(String[] args) {
-        Student s1= new Student(4, "John", 22);
+        Student s1= new Student(4, "John", 19);
         System.out.println(s1);
 
         Student s2 = null;
@@ -24,8 +24,15 @@ public class Main {
                 .buildSessionFactory();
 
         Session session = sf.openSession();
+        Transaction transaction = session.beginTransaction();
 
-        s2 = session.find(Student.class, 4);
+        //session.merge(s1);
+
+        //below code is to delete the entry from db
+        s1 = session.find(Student.class, 2);
+        session.remove(s1);
+
+        transaction.commit();
 
         session.close();
         sf.close();
